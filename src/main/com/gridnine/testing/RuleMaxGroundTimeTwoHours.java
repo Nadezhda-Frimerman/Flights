@@ -5,7 +5,7 @@ import java.time.Duration;
 public class RuleMaxGroundTimeTwoHours implements Rule{
     @Override
     public boolean checkFlight (Flight flight){
-        for (int i = 0; i < flight.getSegments().size() - 2; i++) {
+        for (int i = 0; i < flight.getSegments().size() - 1; i++) {
             Segment current = flight.getSegments().get(i);
             Segment next = flight.getSegments().get(i + 1);
             Duration ground = Duration.between(
