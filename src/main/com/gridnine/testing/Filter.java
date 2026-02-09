@@ -18,6 +18,7 @@ public class Filter {
                 .toList();
     }
 
+// Параллельная обработка полетов, если их очень много.//
     public List<Flight> filterParallel(List<Flight> flights) {
         return flights.parallelStream()
                 .filter(flight -> rules.stream().allMatch(rule -> rule.checkFlight(flight)))
